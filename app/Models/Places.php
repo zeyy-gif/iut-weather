@@ -2,29 +2,27 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Table;
+
 
 #[Table('places')]
 class Places extends Model
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
+    //
     /**
-     * Get the attributes that should be cast.
+     * Les attributs qui peuvent être assignés en masse.
      *
-     * @return array<string, string>
+     * // var array c'est pour dire que c'est un tableau à VSCode 
+     * @var array
      */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+
+
+    //fillable = protéger contre l'assignation de masse, donc on met les champs qu'on veut protéger pour pas que l'utilisateur puisse les modifier
+        protected $fillable = [
+        'name',
+        'slug',
+        'latitude',
+        'longitude',
+    ];
 }
