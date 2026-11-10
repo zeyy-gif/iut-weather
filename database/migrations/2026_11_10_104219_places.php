@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('place_user', function (Blueprint $table) {
-            $table->foreignId('place_id')->nullable()->index();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->boolean('is_favorite');
-            $table->boolean('send_forecast');
+         Schema::create('places', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->float('latitude');
+            $table->float('longitude');
+            $table->timestamps();
         });
     }
     /**
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('place_user');
+        Schema::dropIfExists('places');
     }
 };
