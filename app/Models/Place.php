@@ -10,9 +10,6 @@ class Place extends Model
 {
     use HasFactory;
 
-    protected $table = 'place_user';
-    public $timestamps = false;
-
     protected $fillable = [
         'name',
         'slug',
