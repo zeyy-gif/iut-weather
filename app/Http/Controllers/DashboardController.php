@@ -2,30 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\OpenWeatherService;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class DashboardController extends Controller
 {
-    public function __invoke(Request $request)
+    // Laravel creates and injects OpenWeatherService automatically (dependency injection).
+    public function __invoke(Request $request, OpenWeatherService $weather): View
     {
         $lat = $request->query('latitude');
         $lon = $request->query('longitude');
         $weatherData = null;
 
-        if ($lat && $lon) {
-            $weatherData = Http::get('https://api.openweathermap.org/data/2.5/weather', [
-                'lat' => $lat,
-                'lon' => $lon,
-                'units' => 'metric',
-                'lang' => 'fr',
-                'appid' => config('services.openweather.key'),
-            ])->json();
+        // is_numeric() accepts "0", unlike a simple if ($lat && $lon), and rejects text.
+        if (is_numeric($lat) && is_numeric($lon)) {
+            $weatherData = $weather->currentWeather((float) $lat, (float) $lon);
+
+            if ($weatherData === null) {
+                // Displayed by <x-input-error> in the view.
+                return view('dashboard', ['weatherData' => null])
+                    ->withErrors(['place' => 'Service météo indisponible, réessayez plus tard.']);
+            }
         }
 
-        return view('dashboard', [
-            'weatherData' => $weatherData,
-            'city' => $request->query('city')
-        ]);
+        return view('dashboard', ['weatherData' => $weatherData]);
     }
 }

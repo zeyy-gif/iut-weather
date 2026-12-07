@@ -3,27 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\GeocodeRequest;
+use App\Services\OpenWeatherService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Http;
 
 class GeocodeController extends Controller
 {
-    public function __invoke(GeocodeRequest $request): RedirectResponse
+    // GeocodeRequest validates "place" before this method runs.
+    public function __invoke(GeocodeRequest $request, OpenWeatherService $weather): RedirectResponse
     {
-        $locations = Http::get('https://api.openweathermap.org/geo/1.0/direct', [
-            'q' => $request->validated('place'),
-            'limit' => 1,
-            'appid' => config('services.openweather.key'),
-        ])->json();
+        $location = $weather->geocode($request->validated('place'));
 
-        if (empty($locations[0])) {
-            return back()->withErrors(['place' => 'Ville introuvable.'])->withInput();
+        if ($location === null) {
+            // Back to the form with an error message and the previous input.
+            return back()
+                ->withErrors(['place' => 'Ville introuvable (ou service indisponible).'])
+                ->withInput();
         }
 
+        // Post/Redirect/Get: the coordinates go in the URL, so the page can be refreshed or shared.
         return redirect()->route('dashboard', [
-            'latitude' => $locations[0]['lat'],
-            'longitude' => $locations[0]['lon'],
-            'city' => $locations[0]['name'],
+            'latitude' => $location['lat'],
+            'longitude' => $location['lon'],
+            'city' => $location['name'],
         ]);
     }
 }

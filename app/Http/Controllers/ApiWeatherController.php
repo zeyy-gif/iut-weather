@@ -2,27 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\OpenWeatherService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class ApiWeatherController extends Controller
 {
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(Request $request, OpenWeatherService $weather): JsonResponse
     {
+        // On failure, Laravel returns a 422 JSON response with the error messages.
         $validated = $request->validate([
             'latitude' => ['required', 'numeric', 'between:-90,90'],
             'longitude' => ['required', 'numeric', 'between:-180,180'],
         ]);
 
-        $response = Http::get('https://api.openweathermap.org/data/2.5/weather', [
-            'lat' => $validated['latitude'],
-            'lon' => $validated['longitude'],
-            'units' => 'metric',
-            'lang' => 'fr',
-            'appid' => config('services.openweather.key'),
-        ]);
+        $data = $weather->currentWeather((float) $validated['latitude'], (float) $validated['longitude']);
 
-        return response()->json($response->json(), $response->status());
+        if ($data === null) {
+            // 502 Bad Gateway: our API works, the upstream service failed.
+            return response()->json(['message' => 'Service météo indisponible.'], 502);
+        }
+
+        return response()->json($data);
     }
-}    
+}
