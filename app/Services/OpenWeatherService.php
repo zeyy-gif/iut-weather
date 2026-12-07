@@ -37,21 +37,17 @@ class OpenWeatherService
         );
     }
 
-   // This private method is responsible for making GET requests to the OpenWeather API. It handles network errors, timeouts, and API errors, logging warnings when necessary. It returns the JSON response as an array or null if the request fails.
-    private function get(string $path, array $query = []): ?array
+      private function get(string $path, array $query = []): ?array
     {
         try {
             $response = Http::baseUrl(config('services.openweather.base_url')) // sets the base URL for the OpenWeather API using the value from the configuration file.
                 ->timeout(5)
                 ->get($path, $query + ['appid' => config('services.openweather.key')]);
         } catch (ConnectionException) {
-            // Network error or timeout. The exception message is not logged: it contains the URL with the API key.
             Log::warning('OpenWeather unreachable', ['path' => $path]);
 
             return null;
         }
-
-        // OpenWeather answered with an error, e.g. an invalid API key.
         if ($response->failed()) {
             Log::warning('OpenWeather returned an error', [
                 'path' => $path,

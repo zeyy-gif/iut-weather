@@ -16,7 +16,7 @@ class GeocodeRequest extends FormRequest
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-    {
+    {//validates the place's name
         return [
             'place' => ['required', 'string', 'max:255'],
         ];

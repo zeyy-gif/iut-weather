@@ -8,19 +8,19 @@ use Illuminate\Http\RedirectResponse;
 
 class GeocodeController extends Controller
 {
-    // GeocodeRequest validates "place" before this method runs.
+    // GeocodeRequest validates "place" 
     public function __invoke(GeocodeRequest $request, OpenWeatherService $weather): RedirectResponse
     {
         $location = $weather->geocode($request->validated('place'));
 
         if ($location === null) {
-            // Back to the form with an error message and the previous input.
+            //Errors if the city isn't found
             return back()
-                ->withErrors(['place' => 'Ville introuvable (ou service indisponible).'])
+                ->withErrors(['place' => 'Ville introuvable.'])
                 ->withInput();
         }
 
-        // Post/Redirect/Get: the coordinates go in the URL, so the page can be refreshed or shared.
+        // Gives the info to the dashboard
         return redirect()->route('dashboard', [
             'latitude' => $location['lat'],
             'longitude' => $location['lon'],

@@ -34,11 +34,12 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+//to get the api key
     'openweather' => [
     'key' => env('OPENWEATHER_API_KEY'),
     'base_url' => env('OPENWEATHER_BASE_URL', 'https://api.openweathermap.org'),
     'cache_ttl' => (int) env('OPENWEATHER_CACHE_TTL', 1800),
+
 ],
 
 ];
