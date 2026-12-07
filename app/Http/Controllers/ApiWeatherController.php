@@ -25,4 +25,4 @@ class ApiWeatherController extends Controller
 
         return response()->json($response->json(), $response->status());
     }
-}
+}    
