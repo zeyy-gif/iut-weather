@@ -30,6 +30,7 @@
                             <h3 class="text-lg font-semibold">Weather in {{$city ?? $weatherData['name'] }}</h3>
                             <p class="mt-1">Temperature : {{ $weatherData['main']['temp'] }} °C</p>
                             <p>Conditions : {{ ucfirst($weatherData['weather'][0]['description']) }}</p>
+                            <p class="mt-1">Temperature : {{ $weatherData['main']['temp'] }} °C</p>
                         </div>
                     @endif
                 </div>
