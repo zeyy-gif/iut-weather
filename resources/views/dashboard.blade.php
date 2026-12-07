@@ -19,7 +19,7 @@
                             class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"
                         >
                         <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700">
-                            Rechercher
+                            Search
                         </button>
                     </form>
 
@@ -27,8 +27,8 @@
 
                     @if ($weatherData && isset($weatherData['main']))
                         <div class="mt-6 p-4 border rounded-lg bg-gray-50">
-                            <h3 class="text-lg font-semibold">Météo à {{ $weatherData['name'] }}</h3>
-                            <p class="mt-1">Température : {{ $weatherData['main']['temp'] }} °C</p>
+                            <h3 class="text-lg font-semibold">Weather in {{$city ?? $weatherData['name'] }}</h3>
+                            <p class="mt-1">Temperature : {{ $weatherData['main']['temp'] }} °C</p>
                             <p>Conditions : {{ ucfirst($weatherData['weather'][0]['description']) }}</p>
                         </div>
                     @endif

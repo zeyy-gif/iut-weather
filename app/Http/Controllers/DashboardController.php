@@ -25,6 +25,7 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'weatherData' => $weatherData,
+            'city' => $request->query('city')
         ]);
     }
 }
